@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Thai – HAON Muay Thai</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0b0e14; --card: #111520; --border: rgba(255,255,255,0.07);
+  --gold: #f0c040; --gold2: #e8a020; --white: #ffffff;
+  --muted: rgba(255,255,255,0.45); --dim: rgba(255,255,255,0.18);
+}
+body { background: #080a10; font-family: 'DM Sans', sans-serif; display: flex; justify-content: center; padding: 40px 16px; min-height: 100vh; }
+.page { width: 980px; }
+
+/* HEADER */
+.header { position: relative; background: var(--bg); padding: 52px 56px 44px; overflow: hidden; border-radius: 12px 12px 0 0; }
+.header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 80% at 50% -10%, rgba(240,192,64,0.18) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 80% 50%, rgba(232,48,64,0.08) 0%, transparent 60%); pointer-events: none; }
+.header::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), var(--gold2), transparent); }
+.haon-tag { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+.haon-tag::before { content: ''; display: block; width: 28px; height: 2px; background: var(--gold); }
+.haon-tag span { font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
+.header-title { font-family: 'Bebas Neue', sans-serif; font-size: 110px; line-height: 0.88; color: var(--white); letter-spacing: 6px; }
+.header-title em { font-style: normal; color: var(--gold); }
+.header-sub { font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: var(--muted); margin-top: 14px; }
+
+/* AVULSAS */
+.avulsas-strip { background: linear-gradient(90deg, #1a0e04, #2a1508, #1a0e04); border-top: 1px solid rgba(240,192,64,0.15); border-bottom: 1px solid rgba(240,192,64,0.15); padding: 0 56px; display: flex; align-items: stretch; }
+.avulsa-item { flex: 1; padding: 24px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; gap: 4px; }
+.avulsa-item + .avulsa-item::before { content: ''; position: absolute; left: 0; top: 20%; bottom: 20%; width: 1px; background: rgba(240,192,64,0.2); }
+.avulsa-day { font-family: 'Oswald', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); }
+.avulsa-price { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--gold); line-height: 1; }
+.avulsa-price sup { font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 500; vertical-align: top; line-height: 1.8; color: var(--gold2); }
+.avulsa-item.hl .avulsa-price { color: var(--white); }
+.avulsa-note-strip { background: #0f1018; border-bottom: 1px solid var(--border); text-align: center; padding: 9px 56px; }
+.avulsa-note-strip p { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); }
+
+/* SECTION TITLE */
+.section-title { padding: 32px 56px 20px; background: var(--bg); display: flex; align-items: center; gap: 16px; }
+.section-title span { font-family: 'Oswald', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+.section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* PLANS */
+.plans-area { background: var(--bg); padding: 0 56px 48px; display: flex; flex-direction: column; gap: 14px; }
+.plan-block { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+.plan-block.featured { border-color: rgba(240,192,64,0.3); box-shadow: 0 0 40px rgba(240,192,64,0.06), inset 0 0 0 1px rgba(240,192,64,0.1); }
+.plan-head { display: flex; align-items: center; padding: 16px 24px; background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--border); gap: 16px; }
+.plan-block.featured .plan-head { background: rgba(240,192,64,0.07); border-bottom-color: rgba(240,192,64,0.15); }
+.plan-name-wrap { display: flex; align-items: baseline; gap: 12px; }
+.plan-name { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 3px; color: var(--white); }
+.plan-block.featured .plan-name { color: var(--gold); }
+.plan-badge { font-family: 'Oswald', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding: 3px 10px; border-radius: 20px; border: 1px solid var(--border); background: rgba(255,255,255,0.03); }
+.plan-block.featured .plan-badge { border-color: rgba(240,192,64,0.25); color: var(--gold2); background: rgba(240,192,64,0.06); }
+
+/* Table */
+.plan-table { display: grid; grid-template-columns: 76px 1fr 1fr 1fr; }
+.col-head { font-family: 'Oswald', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding: 10px 16px 10px 12px; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border); display: flex; align-items: center; }
+.col-head.c0 { padding-left: 24px; color: var(--dim); font-size: 8px; }
+.row-label { padding: 16px 8px 16px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; }
+.row-label:last-child { border-bottom: none; }
+.rl-num { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--white); line-height: 1; }
+.rl-txt { font-family: 'DM Sans', sans-serif; font-size: 8px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 1px; }
+.price-cell { padding: 14px 16px; border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+.price-cell:last-child { border-bottom: none; }
+.pv { font-family: 'Bebas Neue', sans-serif; font-size: 36px; line-height: 1; color: var(--white); }
+.pv sup { font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 500; vertical-align: top; line-height: 1.9; color: var(--muted); margin-right: 1px; }
+.pv.gold { color: var(--gold); }
+.pv.gold sup { color: var(--gold2); }
+.pe-each { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; color: rgba(255,255,255,0.3); letter-spacing: 0.2px; margin-top: 2px; }
+.pe-total { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.5); letter-spacing: 0.3px; }
+.pe-total span { color: var(--gold2); }
+
+/* PAYMENT */
+.payment-section { background: #0d1018; border-top: 1px solid var(--border); padding: 32px 56px 36px; }
+.pay-st { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.pay-st span { font-family: 'Oswald', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+.pay-st::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.payment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pay-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px 18px; display: flex; flex-direction: column; gap: 8px; }
+.pay-icon { font-size: 22px; line-height: 1; }
+.pay-title { font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
+.pay-desc { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
+/* FOOTER */
+.footer { background: #080a10; border-top: 1px solid var(--border); border-radius: 0 0 12px 12px; padding: 14px 56px; display: flex; align-items: center; justify-content: space-between; }
+.footer-warn { font-size: 9.5px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); }
+.footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 4px; color: var(--gold); opacity: 0.7; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="haon-tag"><span>HAON Muay Thai</span></div>
+    <div class="header-title">PERSONAL <em>THAI</em></div>
+    <div class="header-sub">Treinamento individual &amp; em dupla</div>
+  </div>
+
+  <div class="avulsas-strip">
+    <div class="avulsa-item">
+      <div class="avulsa-day">Seg a Sex</div>
+      <div class="avulsa-price"><sup>R$</sup>100</div>
+    </div>
+    <div class="avulsa-item">
+      <div class="avulsa-day">Sábado</div>
+      <div class="avulsa-price"><sup>R$</sup>120</div>
+    </div>
+    <div class="avulsa-item hl">
+      <div class="avulsa-day">Dom &amp; Feriado</div>
+      <div class="avulsa-price"><sup>R$</sup>150</div>
+    </div>
+  </div>
+  <div class="avulsa-note-strip">
+    <p>Aulas avulsas · Pagamento somente via Pix, antes de iniciar</p>
+  </div>
+
+  <div class="section-title"><span>Planos</span></div>
+  <div class="plans-area">
+
+    <!-- MENSAL -->
+    <div class="plan-block">
+      <div class="plan-head">
+        <div class="plan-name-wrap">
+          <div class="plan-name">Mensal</div>
+          <div class="plan-badge">Renovação mensal</div>
+        </div>
+      </div>
+      <div class="plan-table">
+        <div class="col-head c0">—</div>
+        <div class="col-head">1× por semana</div>
+        <div class="col-head">2× por semana</div>
+        <div class="col-head">3× por semana</div>
+
+        <div class="row-label"><div><div class="rl-num">1</div><div class="rl-txt">pessoa</div></div></div>
+        <div class="price-cell"><div class="pv"><sup>R$</sup>360</div></div>
+        <div class="price-cell"><div class="pv"><sup>R$</sup>680</div></div>
+        <div class="price-cell"><div class="pv"><sup>R$</sup>960</div></div>
+
+        <div class="row-label"><div><div class="rl-num">2</div><div class="rl-txt">pessoas</div></div></div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>216</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 432,00</span></div>
+        </div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>408</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 816,00</span></div>
+        </div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>576</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 1.152,00</span></div>
+        </div>
+
+        <div class="row-label"><div><div class="rl-num">3</div><div class="rl-txt">pessoas</div></div></div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>144</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 432,00</span></div>
+        </div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>272</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 816,00</span></div>
+        </div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>384</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 1.152,00</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRIMESTRAL -->
+    <div class="plan-block featured">
+      <div class="plan-head">
+        <div class="plan-name-wrap">
+          <div class="plan-name">Trimestral</div>
+          <div class="plan-badge">3× de pagamento</div>
+        </div>
+      </div>
+      <div class="plan-table">
+        <div class="col-head c0">—</div>
+        <div class="col-head">1× por semana</div>
+        <div class="col-head">2× por semana</div>
+        <div class="col-head">3× por semana</div>
+
+        <div class="row-label"><div><div class="rl-num">1</div><div class="rl-txt">pessoa</div></div></div>
+        <div class="price-cell"><div class="pv"><sup>R$</sup>300</div></div>
+        <div class="price-cell"><div class="pv"><sup>R$</sup>560</div></div>
+        <div class="price-cell"><div class="pv"><sup>R$</sup>780</div></div>
+
+        <div class="row-label"><div><div class="rl-num">2</div><div class="rl-txt">pessoas</div></div></div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>180</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 360,00</span></div>
+        </div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>336</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 672,00</span></div>
+        </div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>468</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 936,00</span></div>
+        </div>
+
+        <div class="row-label"><div><div class="rl-num">3</div><div class="rl-txt">pessoas</div></div></div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>120</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 360,00</span></div>
+        </div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>224</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 672,00</span></div>
+        </div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>312</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 936,00</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEMESTRAL -->
+    <div class="plan-block">
+      <div class="plan-head">
+        <div class="plan-name-wrap">
+          <div class="plan-name">Semestral</div>
+          <div class="plan-badge">6× de pagamento</div>
+        </div>
+      </div>
+      <div class="plan-table">
+        <div class="col-head c0">—</div>
+        <div class="col-head">1× por semana</div>
+        <div class="col-head">2× por semana</div>
+        <div class="col-head">3× por semana</div>
+
+        <div class="row-label"><div><div class="rl-num">1</div><div class="rl-txt">pessoa</div></div></div>
+        <div class="price-cell"><div class="pv"><sup>R$</sup>260</div></div>
+        <div class="price-cell"><div class="pv"><sup>R$</sup>480</div></div>
+        <div class="price-cell"><div class="pv"><sup>R$</sup>660</div></div>
+
+        <div class="row-label"><div><div class="rl-num">2</div><div class="rl-txt">pessoas</div></div></div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>149</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 299,00</span></div>
+        </div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>276</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 552,00</span></div>
+        </div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>379</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 759,00</span></div>
+        </div>
+
+        <div class="row-label"><div><div class="rl-num">3</div><div class="rl-txt">pessoas</div></div></div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>99</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 299,00</span></div>
+        </div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>184</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 552,00</span></div>
+        </div>
+        <div class="price-cell">
+          <div class="pv gold"><sup>R$</sup>253</div>
+          <div class="pe-each">valor por pessoa</div>
+          <div class="pe-total">TOTAL <span>R$ 759,00</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="payment-section">
+    <div class="pay-st"><span>Formas de Pagamento</span></div>
+    <div class="payment-grid">
+      <div class="pay-card">
+        <div class="pay-icon">💸</div>
+        <div class="pay-title">Pix / Débito / Crédito à vista</div>
+        <div class="pay-desc">Valor total do plano.</div>
+      </div>
+      <div class="pay-card">
+        <div class="pay-icon">💳</div>
+        <div class="pay-title">Crédito Parcelado</div>
+        <div class="pay-desc">Parcelado na quantidade de vezes do plano escolhido.</div>
+      </div>
+      <div class="pay-card">
+        <div class="pay-icon">🔄</div>
+        <div class="pay-title">Crédito Recorrente</div>
+        <div class="pay-desc">Cadastramos seu cartão e cobra só a mensalidade todo mês, sem usar o limite.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-warn">Não aceitamos Gympass ou Totalpass para Personal Thai</div>
+    <div class="footer-brand">HAON Muay Thai</div>
+  </div>
+
+</div>
+</body>
+</html>
